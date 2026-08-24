@@ -40,11 +40,3 @@ func writeError(w http.ResponseWriter, err error) {
 	writeJSON(w, status, map[string]string{"error": message})
 }
 func pathID(r *http.Request) string { return r.PathValue("id") }
-
-func writeDeferredAction(w http.ResponseWriter, err error) {
-	detail := "operation is queued for later processing"
-	if err != nil {
-		detail = err.Error()
-	}
-	writeJSON(w, http.StatusOK, map[string]any{"queued": true, "detail": detail})
-}

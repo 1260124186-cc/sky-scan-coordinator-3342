@@ -32,7 +32,7 @@ func (s *Server) getObservation(w http.ResponseWriter, r *http.Request) {
 func (s *Server) activateObservation(w http.ResponseWriter, r *http.Request) {
 	observation, err := s.service.Activate(pathID(r))
 	if err != nil {
-		writeDeferredAction(w, err)
+		writeError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"id": observation.ID, "status": observation.Status, "activated_at": observation.ActivatedAt})

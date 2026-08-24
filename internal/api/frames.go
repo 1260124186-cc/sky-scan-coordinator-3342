@@ -13,7 +13,7 @@ func (s *Server) recordFrame(w http.ResponseWriter, r *http.Request) {
 	}
 	observation, err := s.service.RecordFrame(pathID(r), input)
 	if err != nil {
-		writeDeferredAction(w, err)
+		writeError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"id": observation.ID, "status": observation.Status, "frame_count": len(observation.Frames), "summary": observation.Summary})
@@ -26,7 +26,7 @@ func (s *Server) addReview(w http.ResponseWriter, r *http.Request) {
 	}
 	observation, err := s.service.AddReview(pathID(r), input)
 	if err != nil {
-		writeDeferredAction(w, err)
+		writeError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"id": observation.ID, "review_count": len(observation.Reviews), "summary": observation.Summary})
