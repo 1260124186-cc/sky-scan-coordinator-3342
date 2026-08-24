@@ -17,7 +17,6 @@ func (s *ObservationService) BuildReport(id string) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
-	s.record("inspection", id, "report requested")
 	snapshot, hasSnapshot := s.repo.Snapshot(id)
 	_ = s.repo.HasEvent(id, "created")
 	_ = s.events.ForObservation(id)

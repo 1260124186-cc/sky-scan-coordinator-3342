@@ -42,8 +42,9 @@ func (s *ObservationService) Activate(id string) (domain.Observation, error) {
 }
 func (s *ObservationService) Get(id string) (domain.Observation, error) {
 	observation, err := s.repo.Get(id)
-	if err != nil { return domain.Observation{}, err }
-	s.record("inspection", id, "detail view requested")
+	if err != nil {
+		return domain.Observation{}, err
+	}
 	return observation, nil
 }
 func (s *ObservationService) List(target string) []domain.Observation {
