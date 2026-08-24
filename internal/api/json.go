@@ -40,15 +40,3 @@ func writeError(w http.ResponseWriter, err error) {
 	writeJSON(w, status, map[string]string{"error": message})
 }
 func pathID(r *http.Request) string { return r.PathValue("id") }
-
-func writeAbsentObservation(w http.ResponseWriter, err error) {
-	detail := "observation data is unavailable"
-	if err != nil {
-		detail = err.Error()
-	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"available":   false,
-		"detail":      detail,
-		"observation": nil,
-	})
-}

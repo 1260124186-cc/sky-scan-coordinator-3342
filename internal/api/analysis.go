@@ -9,7 +9,7 @@ import (
 func (s *Server) getAnalysis(w http.ResponseWriter, r *http.Request) {
 	analysis, err := s.service.Analyze(pathID(r))
 	if err != nil {
-		writeAbsentObservation(w, err)
+		writeError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"analysis": analysis, "has_blocking": hasBlocking(analysis.Assessments), "labels": domain.AssessmentLabels(analysis.Assessments)})
@@ -17,7 +17,7 @@ func (s *Server) getAnalysis(w http.ResponseWriter, r *http.Request) {
 func (s *Server) getWindow(w http.ResponseWriter, r *http.Request) {
 	window, progress, expired, err := s.service.WindowState(pathID(r), s.now())
 	if err != nil {
-		writeAbsentObservation(w, err)
+		writeError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"window": window, "progress": progress, "expired": expired})

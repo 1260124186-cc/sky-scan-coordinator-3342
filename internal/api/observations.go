@@ -24,7 +24,7 @@ func (s *Server) listObservations(w http.ResponseWriter, r *http.Request) {
 func (s *Server) getObservation(w http.ResponseWriter, r *http.Request) {
 	observation, err := s.service.Get(pathID(r))
 	if err != nil {
-		writeAbsentObservation(w, err)
+		writeError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"observation": observation, "event_count": s.service.EventCount(observation.ID)})

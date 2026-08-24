@@ -21,7 +21,7 @@ func (s *Server) sealObservation(w http.ResponseWriter, r *http.Request) {
 func (s *Server) getReport(w http.ResponseWriter, r *http.Request) {
 	report, err := s.service.BuildReport(pathID(r))
 	if err != nil {
-		writeAbsentObservation(w, err)
+		writeError(w, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, report)
