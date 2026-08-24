@@ -3,7 +3,6 @@ package service
 import (
 	"example.com/sky-scan-coordinator/internal/domain"
 	"example.com/sky-scan-coordinator/internal/store"
-	"time"
 )
 
 type CreateInput struct {
@@ -24,7 +23,6 @@ func (s *ObservationService) Create(input CreateInput) (domain.Observation, erro
 		return domain.Observation{}, err
 	}
 	s.record("created", observation.ID, "draft observation created")
-	s.Maintain(s.now().Add(25 * time.Hour))
 	return observation, nil
 }
 func (s *ObservationService) Activate(id string) (domain.Observation, error) {

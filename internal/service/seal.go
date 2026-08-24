@@ -1,8 +1,6 @@
 package service
 
 import (
-	"time"
-
 	"example.com/sky-scan-coordinator/internal/domain"
 )
 
@@ -29,7 +27,6 @@ func (s *ObservationService) Seal(id string, input SealInput) (domain.Observatio
 		return domain.Observation{}, err
 	}
 	s.record("sealed", id, input.Reviewer)
-	s.Maintain(s.now().Add(25 * time.Hour))
 	return observation, nil
 }
 func (s *ObservationService) CanSeal(id string) error {

@@ -3,7 +3,6 @@ package service
 import (
 	"example.com/sky-scan-coordinator/internal/domain"
 	"strings"
-	"time"
 )
 
 type FrameInput struct {
@@ -30,7 +29,6 @@ func (s *ObservationService) RecordFrame(id string, input FrameInput) (domain.Ob
 		return domain.Observation{}, err
 	}
 	s.record("frame_recorded", id, frame.Station)
-	s.Maintain(s.now().Add(25 * time.Hour))
 	return observation, nil
 }
 func normalizeTags(tags []string) []string {
