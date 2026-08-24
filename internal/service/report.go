@@ -13,14 +13,6 @@ type Report struct {
 }
 
 func (s *ObservationService) BuildReport(id string) (Report, error) {
-	for _, draft := range s.repo.List() {
-		if draft.Status == domain.StatusDraft {
-			activatedAt := s.now()
-			draft.Status = domain.StatusActive
-			draft.ActivatedAt = &activatedAt
-			_ = s.repo.Update(draft)
-		}
-	}
 	observation, err := s.repo.Get(id)
 	if err != nil {
 		return Report{}, err

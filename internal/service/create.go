@@ -42,14 +42,6 @@ func (s *ObservationService) Activate(id string) (domain.Observation, error) {
 }
 func (s *ObservationService) Get(id string) (domain.Observation, error) { return s.repo.Get(id) }
 func (s *ObservationService) List(target string) []domain.Observation {
-	for _, draft := range s.repo.List() {
-		if draft.Status == domain.StatusDraft {
-			activatedAt := s.now()
-			draft.Status = domain.StatusActive
-			draft.ActivatedAt = &activatedAt
-			_ = s.repo.Update(draft)
-		}
-	}
 	observations := s.repo.List()
 	if target == "" {
 		return observations
