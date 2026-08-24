@@ -1,0 +1,46 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "SKY_SCAN_ADDR=127.0.0.1:18094 go run ./cmd/server",
+    "health": {
+      "url": "http://127.0.0.1:18094/healthz",
+      "method": "GET",
+      "status": 200,
+      "contains": "healthy"
+    },
+    "api": {
+      "url": "http://127.0.0.1:18094/observations",
+      "method": "POST",
+      "body": "{\"id\":\"audit-observation\",\"target\":\"Cygnus\",\"band\":\"L\",\"operator\":\"audit\",\"window_seconds\":120}",
+      "status": 201,
+      "contains": "draft"
+    },
+    "startup_timeout_seconds": 20
+  },
+  "workflow_checks": [
+    {
+      "workflow_id": "create-observation",
+      "url": "http://127.0.0.1:18094/observations",
+      "method": "POST",
+      "body": "{\"id\":\"create-check\",\"target\":\"Vega\",\"band\":\"S\",\"operator\":\"audit\",\"window_seconds\":120}",
+      "status": 201,
+      "contains": "draft"
+    },
+    {
+      "workflow_id": "ingest-frame",
+      "url": "http://127.0.0.1:18094/observations/runtime/frames",
+      "method": "POST",
+      "body": "{\"station\":\"runtime-station\",\"sequence\":4,\"signal_to_noise\":18.5}",
+      "status": 200,
+      "contains": "frame_count"
+    },
+    {
+      "workflow_id": "seal-observation",
+      "url": "http://127.0.0.1:18094/observations/runtime/seal",
+      "method": "POST",
+      "body": "{\"reviewer\":\"runtime-reviewer\"}",
+      "status": 200,
+      "contains": "sealed"
+    }
+  ]
+}
