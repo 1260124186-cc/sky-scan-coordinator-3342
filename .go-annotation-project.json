@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "name": "sky-scan-coordinator",
+  "summary": "协调射电观测会话、信号帧与科学审阅的本地服务",
+  "project_type": "射电观测编排 Web API 服务",
+  "delivery_intro": "一款后端服务，处理观测会话建立、信号帧接收、质量审阅与结果封存。",
+  "user_roles": [
+    "观测操作员",
+    "接收站维护员",
+    "科学审阅员"
+  ],
+  "entities": [
+    "observation-session",
+    "signal-frame",
+    "scientific-review",
+    "quality-summary"
+  ],
+  "workflows": [
+    {
+      "id": "create-observation",
+      "name": "建立观测会话",
+      "actor": "观测操作员",
+      "entry": "POST /observations",
+      "steps": [
+        "校验目标与频段",
+        "保存草稿会话和创建事件"
+      ],
+      "success": "返回草稿会话",
+      "failure": "非法窗口或重复标识返回错误",
+      "verification": "调用创建接口并检查 draft 状态"
+    },
+    {
+      "id": "ingest-frame",
+      "name": "接收信号帧",
+      "actor": "接收站维护员",
+      "entry": "POST /observations/{id}/frames",
+      "steps": [
+        "校验会话已激活",
+        "保存递增序号信号帧并刷新摘要"
+      ],
+      "success": "返回帧数量",
+      "failure": "序号倒退或状态不允许返回错误",
+      "verification": "调用帧接口并检查 frame_count"
+    },
+    {
+      "id": "seal-observation",
+      "name": "审阅并封存结果",
+      "actor": "科学审阅员",
+      "entry": "POST /observations/{id}/seal",
+      "steps": [
+        "汇总信号帧和审阅",
+        "校验质量门槛并封存摘要"
+      ],
+      "success": "返回 sealed 状态",
+      "failure": "证据不足或审阅不接受返回错误",
+      "verification": "调用封存接口并检查 sealed 状态"
+    }
+  ],
+  "module_plan": [
+    {
+      "package": "internal/api",
+      "workflow_ids": [
+        "create-observation",
+        "ingest-frame",
+        "seal-observation"
+      ]
+    },
+    {
+      "package": "internal/service",
+      "workflow_ids": [
+        "create-observation",
+        "ingest-frame",
+        "seal-observation"
+      ]
+    },
+    {
+      "package": "internal/domain",
+      "workflow_ids": [
+        "create-observation",
+        "ingest-frame",
+        "seal-observation"
+      ]
+    },
+    {
+      "package": "internal/store",
+      "workflow_ids": [
+        "create-observation",
+        "ingest-frame",
+        "seal-observation"
+      ]
+    },
+    {
+      "package": "internal/telemetry",
+      "workflow_ids": [
+        "create-observation",
+        "ingest-frame",
+        "seal-observation"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "observation HTTP API",
+      "workflow_ids": [
+        "create-observation",
+        "ingest-frame",
+        "seal-observation"
+      ]
+    }
+  ]
+}
