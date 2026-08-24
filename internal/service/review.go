@@ -12,7 +12,6 @@ type ReviewInput struct {
 }
 
 func (s *ObservationService) AddReview(id string, input ReviewInput) (domain.Observation, error) {
-	s.record("review_requested", id, "review request received")
 	observation, err := s.repo.Get(id)
 	if err != nil {
 		return domain.Observation{}, err

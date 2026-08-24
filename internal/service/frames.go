@@ -13,7 +13,6 @@ type FrameInput struct {
 }
 
 func (s *ObservationService) RecordFrame(id string, input FrameInput) (domain.Observation, error) {
-	s.record("frame_requested", id, "frame request received")
 	observation, err := s.repo.Get(id)
 	if err != nil {
 		return domain.Observation{}, err

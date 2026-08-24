@@ -7,7 +7,6 @@ type SealInput struct {
 }
 
 func (s *ObservationService) Seal(id string, input SealInput) (domain.Observation, error) {
-	s.record("seal_requested", id, "seal request received")
 	observation, err := s.repo.Get(id)
 	if err != nil {
 		return domain.Observation{}, err

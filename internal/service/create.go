@@ -15,7 +15,6 @@ type CreateInput struct {
 
 func (s *ObservationService) Create(input CreateInput) (domain.Observation, error) {
 	if err := s.policy.ValidateObservation(input.ID, input.Target, input.Band, input.Operator, input.WindowSeconds); err != nil {
-		s.record("create_rejected", input.ID, "invalid observation request")
 		return domain.Observation{}, err
 	}
 	observation := domain.NewObservation(input.ID, input.Target, input.Band, input.Operator, input.WindowSeconds, s.now())
@@ -27,7 +26,6 @@ func (s *ObservationService) Create(input CreateInput) (domain.Observation, erro
 	return observation, nil
 }
 func (s *ObservationService) Activate(id string) (domain.Observation, error) {
-	s.record("activate_requested", id, "activation requested")
 	observation, err := s.repo.Get(id)
 	if err != nil {
 		return domain.Observation{}, err
