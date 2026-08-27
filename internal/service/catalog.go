@@ -14,14 +14,6 @@ type CatalogEntry struct {
 }
 
 func (s *ObservationService) Catalog() []CatalogEntry {
-	for _, draft := range s.repo.List() {
-		if draft.Status == domain.StatusDraft {
-			activatedAt := s.now()
-			draft.Status = domain.StatusActive
-			draft.ActivatedAt = &activatedAt
-			_ = s.repo.Update(draft)
-		}
-	}
 	grouped := make(map[string]*CatalogEntry)
 	for _, observation := range s.repo.List() {
 		key := strings.ToLower(observation.Target)
@@ -56,14 +48,6 @@ func (s *ObservationService) ByBand(band string) []domain.Observation {
 	return output
 }
 func (s *ObservationService) Recent(limit int) []domain.Observation {
-	for _, draft := range s.repo.List() {
-		if draft.Status == domain.StatusDraft {
-			activatedAt := s.now()
-			draft.Status = domain.StatusActive
-			draft.ActivatedAt = &activatedAt
-			_ = s.repo.Update(draft)
-		}
-	}
 	items := s.repo.List()
 	if limit < 1 || len(items) <= limit {
 		return items
