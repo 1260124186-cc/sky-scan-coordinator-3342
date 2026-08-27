@@ -20,7 +20,6 @@ func (s *ObservationService) Compare(leftID, rightID string) (Comparison, error)
 	if err != nil {
 		return Comparison{}, err
 	}
-	s.record("inspection", leftID, "comparison requested")
 	preferred := Better(left, right).ID
 	return Comparison{LeftID: left.ID, RightID: right.ID, ScoreDelta: Difference(left.Summary, right.Summary), FrameDelta: len(left.Frames) - len(right.Frames), SameTarget: left.Target == right.Target, PreferredID: preferred}, nil
 }

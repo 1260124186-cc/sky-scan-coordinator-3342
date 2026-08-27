@@ -44,7 +44,6 @@ func (s *ObservationService) WindowState(id string, now time.Time) (domain.Captu
 	if err != nil {
 		return domain.CaptureWindow{}, 0, false, err
 	}
-	s.record("inspection", id, "window requested")
 	window := s.captureWindow(observation)
 	return window, window.Progress(now), window.Expired(now), nil
 }
